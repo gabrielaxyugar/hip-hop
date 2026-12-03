@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía para Principiantes | LA ESQUINA</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0" />
+  <link href="https://fonts.googleapis.com/css2?family=Fascinate+Inline&family=Luckiest+Guy&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .guide-wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .guide-lead {
+      font-size: 0.92rem;
+      color: var(--gray-text);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    /* CAJA DE VIDEO INTRODUCTORIO (WIREFRAME) */
+    .video-box-card {
+      background: #16142e;
+      border: 1.5px solid var(--header-cyan);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 28px;
+    }
+    .video-box-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--header-bg);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .video-responsive {
+      position: relative;
+      padding-bottom: 56.25%; /* Proporción 16:9 */
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      background-color: #0b091a;
+    }
+    .video-responsive iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ACORDEONES DESPLEGABLES (WIREFRAME) */
+    .accordion-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .guide-accordion {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .guide-accordion[open] {
+      border-color: var(--header-bg);
+      background: rgba(207, 254, 1, 0.04);
+    }
+    .guide-accordion summary {
+      list-style: none;
+      padding: 15px 20px;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    .guide-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+    .guide-accordion summary .material-symbols-outlined {
+      color: var(--header-bg);
+      transition: transform 0.2s ease;
+    }
+    .guide-accordion[open] summary .material-symbols-outlined {
+      transform: rotate(180deg);
+    }
+    .accordion-body {
+      padding: 0 20px 18px;
+      font-size: 0.88rem;
+      color: var(--gray-text);
+      line-height: 1.55;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 14px;
+    }
+    .accordion-body ul {
+      padding-left: 18px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .accordion-body strong {
+      color: var(--header-cyan);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MISMO HEADER CONSISTENTE -->
+  <header class="top-header">
+    <div class="header-left">
+      <a href="index.html" style="color: var(--header-purple); display:flex; align-items:center; text-decoration:none;">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </a>
+      <a href="index.html" class="logo">LA ESQUINA</a>
+    </div>
+    <div class="header-right">
+      <a href="anadir_evento.html" class="btn-outline-pill" style="text-decoration:none;">Añade tu evento</a>
+      <button class="icon-btn" aria-label="Notificaciones">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+      <button class="icon-btn" aria-label="Perfil">
+        <span class="material-symbols-outlined">account_circle</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="guide-wrapper">
+      <h1 class="section-title-lime" style="margin-bottom: 10px;">GUÍA PARA PRINCIPIANTES</h1>
+      <p class="guide-lead">
+        Apartado especial para personas que quieren formar e iniciar parte del mundo del hip hop.
+      </p>
+
+      <!-- VIDEO INTRODUCTORIO -->
+      <div class="video-box-card">
+        <div class="video-box-title">
+          <span class="material-symbols-outlined">play_circle</span>
+          <span>Video Introductorio: Fundamentos y Cultura</span>
+        </div>
+        <div class="video-responsive">
+          <iframe
+            src="https://www.youtube.com/embed/5U1-nj22k_M"
+            title="Historia y fundamentos del Hip Hop"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+
+      <!-- 4 PÍLDORAS DESPLEGABLES DE TEXTO -->
+      <!-- ACORDEONES CONECTADOS CON LAS PREVISUALIZACIONES DEL INDEX -->
+      <div class="accordion-stack">
+        <!-- 1. ETIQUETA DEL CYPHER (Coincide con Tarjeta 1 del Index) -->
+        <details class="guide-accordion" id="cypher" open>
+          <summary>
+            <span>ETIQUETA DEL CYPHER Y CÓDIGOS DE RESPETO</span>
+            <span class="material-symbols-outlined">expand_more</span>
+          </summary>
+          <div class="accordion-body">
+            El <strong>cypher</strong> es el corazón de las plazas paceñas (como San Francisco o el Monoblock). No es una competencia eliminatoria, sino un espacio de intercambio colectivo:
+            <ul>
+              <li><strong>Mantén el perímetro del círculo:</strong> No cruces por el centro mientras alguien está ejecutando su salida.</li>
+              <li><strong>Respeta los turnos:</strong> Espera a que el bailarín anterior cierre su ronda y salga del círculo antes de entrar tú.</li>
+              <li><strong>Cero contacto físico:</strong> Si surge un intercambio o batalla amistosa (<em>burn</em>), las respuestas son siempre musicales y creativas, nunca físicas.</li>
+              <li><strong>Apoya la energía:</strong> Aplaude o acompaña el ritmo; en un cypher todos construyen el ambiente.</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- 2. MUSICALIDAD Y PRIMEROS PASOS (Coincide con Tarjeta 2 del Index) -->
+        <details class="guide-accordion" id="musicalidad" open>
+          <summary>
+            <span>MUSICALIDAD Y PRIMEROS PASOS</span>
+            <span class="material-symbols-outlined">expand_more</span>
+          </summary>
+          <div class="accordion-body">
+            Antes de memorizar pasos complejos, el secreto está en conectar con la música y perder el miedo a moverte:
+            <ul>
+              <li><strong>Encuentra el beat (bombo y caja):</strong> Escucha el pulso constante de la canción y marca el ritmo con la cabeza o las rodillas (<em>bounce</em>) antes de empezar.</li>
+              <li><strong>Estructura una salida corta:</strong> No necesitas bailar dos minutos seguidos; empieza con 4 u 8 tiempos de pasos de pie, un movimiento de nivel medio y un cierre limpio.</li>
+              <li><strong>Domina 3 básicos primero:</strong> Elige pocos fundamentos (por ejemplo: <em>Two-Step</em>, <em>Rocking</em> y un giro básico) y practícalos a distintas velocidades.</li>
+              <li><strong>No temas equivocarte:</strong> En el Hip-Hop los errores se resuelven siguiendo el ritmo; la actitud y la escucha valen más que la perfección técnica.</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- 3. CÓMO PREPARAR TU PRIMERA SESIÓN DE ENTRENAMIENTO -->
+        <details class="guide-accordion" id="entrenamiento">
+          <summary>
+            <span>CÓMO PREPARAR TU PRIMERA SESIÓN DE ENTRENAMIENTO</span>
+            <span class="material-symbols-outlined">expand_more</span>
+          </summary>
+          <div class="accordion-body">
+            Consejos prácticos para aprovechar al máximo tu primera visita a un spot o taller abierto:
+            <ul>
+              <li><strong>Calentamiento articular (10-15 min):</strong> Activa cuello, hombros, muñecas, cadera y tobillos antes de intentar pasos rápidos o apoyos en el suelo.</li>
+              <li><strong>Ropa y calzado cómodos:</strong> Usa prendas holgadas que te permitan moverte libremente y zapatillas con buena suela para cuidar tus articulaciones en cemento.</li>
+              <li><strong>Preséntate con la comunidad:</strong> Saluda al llegar; la escena paceña se basa en el principio <em>Each One Teach One</em> (cada uno enseña a uno).</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- 4. ESTILOS DE BAILE -->
+        <details class="guide-accordion" id="estilos">
+          <summary>
+            <span>ESTILOS DE BAILE EN LA ESCENA PACEÑA</span>
+            <span class="material-symbols-outlined">expand_more</span>
+          </summary>
+          <div class="accordion-body">
+            <ul>
+              <li><strong>Breaking:</strong> Combina pasos de pie (<em>Toprock</em>), juego de pies en el suelo (<em>Footwork</em>), giros y congelados (<em>Freezes</em>).</li>
+              <li><strong>Popping:</strong> Contracciones musculares rápidas (<em>hits</em>) sincronizadas con cada golpe del beat.</li>
+              <li><strong>Locking:</strong> Estilo funk basado en pausas marcadas (<em>locks</em>) y expresión escénica abierta.</li>
+              <li><strong>Hip-Hop Freestyle:</strong> Danza social enfocada en el <em>bounce</em>, el groove y la musicalidad.</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- 5. HISTORIA DEL HIP HOP -->
+        <details class="guide-accordion" id="historia">
+          <summary>
+            <span>HISTORIA DEL HIP HOP Y SUS 4 ELEMENTOS</span>
+            <span class="material-symbols-outlined">expand_more</span>
+          </summary>
+          <div class="accordion-body">
+            Nacido en el Bronx (Nueva York) en 1973 durante las fiestas comunitarias de DJ Kool Herc, el movimiento se sostiene sobre cuatro pilares: <strong>Breaking (baile), MCing (rap), DJing y Graffiti</strong>, guiados por el quinto elemento: el <strong>Conocimiento</strong>. En La Paz, esta cultura encontró su hogar en plazas abiertas y centros culturales autogestionados.
+          </div>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="logo-footer">LA ESQUINA</div>
+      <p class="footer-desc">Crea tu perfil de prosumidor y recibe alertas en tiempo real.</p>
+      <p class="footer-highlight">No te pierdas ningún jam.</p>
+      <small class="footer-copy">© 2026 LA ESQUINA — La Paz, Bolivia</small>
+    </div>
+  </footer>
+
+</body>
+</html>

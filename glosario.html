@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glosario Wiki | LA ESQUINA</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0" />
+  <link href="https://fonts.googleapis.com/css2?family=Fascinate+Inline&family=Luckiest+Guy&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .search-box {
+      position: relative; margin-bottom: 14px;
+    }
+    .search-box input {
+      width: 100%; background: transparent; border: 1.5px solid var(--header-bg);
+      border-radius: 999px; padding: 10px 42px 10px 16px; color: var(--white);
+      font-family: var(--font-body); font-size: 0.88rem;
+    }
+    .search-box input:focus { outline: none; background: rgba(207, 254, 1, 0.06); }
+    .search-box .material-symbols-outlined {
+      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      color: var(--header-bg);
+    }
+    .wiki-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .wiki-pill {
+      background: transparent; border: 1px solid rgba(255,255,255,0.3); color: var(--white);
+      padding: 6px 12px; border-radius: 999px; font-family: var(--font-body);
+      font-size: 0.72rem; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .wiki-pill.active, .wiki-pill:hover {
+      background-color: var(--hero-purple); border-color: var(--hero-purple);
+    }
+    .wiki-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 700px) { .wiki-list { grid-template-columns: repeat(2, 1fr); } }
+    .wiki-text-card {
+      background: rgba(255, 255, 255, 0.04); border-left: 3px solid var(--header-bg);
+      border-radius: 10px; padding: 16px;
+    }
+    .wiki-cat-tag {
+      font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+      color: var(--header-cyan); letter-spacing: 0.8px; display: block; margin-bottom: 4px;
+    }
+    .wiki-term-title {
+      font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 6px;
+    }
+    .wiki-term-desc { font-size: 0.86rem; color: var(--gray-text); line-height: 1.45; }
+  </style>
+</head>
+<body>
+
+ <header class="top-header">
+    <div class="header-left">
+      <a href="index.html" style="color: var(--header-purple); display:flex; align-items:center; text-decoration:none;">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </a>
+      <a href="index.html" class="logo">LA ESQUINA</a>
+    </div>
+    <div class="header-right">
+    <a href="anadir_evento.html" class="btn-outline-pill" style="text-decoration:none;">Añade tu evento</a>
+    <button class="icon-btn" aria-label="Notificaciones">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+      <button class="icon-btn" aria-label="Perfil">
+        <span class="material-symbols-outlined">account_circle</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="section-title-lime" style="margin-bottom: 14px;">GLOSARIO WIKI</h1>
+
+    <!-- BUSCADOR -->
+    <div class="search-box">
+      <input type="text" id="input-buscar" placeholder="Buscar término..." />
+      <span class="material-symbols-outlined">search</span>
+    </div>
+
+    <!-- BOTONES DE FILTRO POR CATEGORÍA -->
+    <div class="wiki-pills">
+      <button class="wiki-pill active" data-cat="Todos">Todos</button>
+      <button class="wiki-pill" data-cat="Fundamentos">Fundamentos</button>
+      <button class="wiki-pill" data-cat="Cultura y Etiqueta">Cultura y Etiqueta</button>
+      <button class="wiki-pill" data-cat="Jerga Callejera">Jerga Callejera</button>
+      <button class="wiki-pill" data-cat="Código de Respeto">Código de Respeto</button>
+      <button class="wiki-pill" data-cat="Movimiento">Movimiento</button>
+    </div>
+
+    <!-- LISTA DE TÉRMINOS (SOLO TEXTO) -->
+    <div id="contenedor-wiki" class="wiki-list"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="logo-footer">LA ESQUINA</div>
+      <p class="footer-desc">Diccionario abierto de la escena Hip-Hop paceña.</p>
+      <p class="footer-highlight">No te pierdas ningún jam.</p>
+      <small class="footer-copy">© 2026 LA ESQUINA — La Paz, Bolivia</small>
+    </div>
+  </footer>
+
+  <script>
+    const terminos = [
+      { termino: "TOPROCK", categoria: "Fundamentos", desc: "Pasos de pie que marcan la entrada al círculo y demuestran musicalidad antes de bajar al suelo." },
+      { termino: "CYPHER", categoria: "Cultura y Etiqueta", desc: "Círculo abierto donde bailarines, MCs o beatboxers comparten turnos sin jueces ni eliminación; la energía es colectiva." },
+      { termino: "BURN", categoria: "Código de Respeto", desc: "Gesto creativo y simbólico dentro de una batalla para responder directamente al movimiento del oponente sin contacto físico." },
+      { termino: "LOCKING", categoria: "Movimiento", desc: "Estilo funk creado por Don Campbell basado en pausas rápidas (locks), señalamientos y expresión rítmica marcada." },
+      { termino: "BITING", categoria: "Código de Respeto", desc: "Copiar exactamente la rutina o movimiento original de otro bailarín sin darle crédito ni aportar estilo propio." },
+      { termino: "JAM", categoria: "Jerga Callejera", desc: "Encuentro comunitario con música en vivo o DJ donde se mezclan cyphers libres, exhibiciones y batallas." }
+    ];
+
+    let catSeleccionada = 'Todos';
+
+    function renderWiki() {
+      const texto = document.getElementById('input-buscar').value.toLowerCase();
+      const contenedor = document.getElementById('contenedor-wiki');
+      contenedor.innerHTML = '';
+
+      const filtrados = terminos.filter(item => {
+        const coincideCat = catSeleccionada === 'Todos' || item.categoria === catSeleccionada;
+        const coincideTexto = item.termino.toLowerCase().includes(texto) || item.desc.toLowerCase().includes(texto);
+        return coincideCat && coincideTexto;
+      });
+
+      if (filtrados.length === 0) {
+        contenedor.innerHTML = `<p style="color:var(--gray-text);">No se encontraron términos con esa búsqueda.</p>`;
+        return;
+      }
+
+      filtrados.forEach(item => {
+        contenedor.innerHTML += `
+          <article class="wiki-text-card">
+            <span class="wiki-cat-tag">${item.categoria}</span>
+            <h2 class="wiki-term-title">${item.termino}</h2>
+            <p class="wiki-term-desc">${item.desc}</p>
+          </article>
+        `;
+      });
+    }
+
+    document.getElementById('input-buscar').addEventListener('input', renderWiki);
+
+    document.querySelectorAll('.wiki-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.wiki-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        catSeleccionada = btn.dataset.cat;
+        renderWiki();
+      });
+    });
+
+    renderWiki();
+  </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "titulo": "Taller de Locking con Huaskar",
+    "categoria": "Talleres",
+    "estadoTiempo": "reciente",
+    "fechaISO": "2026-12-12",
+    "lugar": "Plaza San Francisco",
+    "fecha": "Sáb 12 Dic",
+    "hora": "17:30",
+    "imagen": "img/1.jpg"
+  },
+  {
+    "id": 2,
+    "titulo": "Cypher & Footwork Session",
+    "categoria": "Batallas y Jams",
+    "estadoTiempo": "reciente",
+    "fechaISO": "2026-12-13",
+    "lugar": "Pasaje Monoblock UMSA",
+    "fecha": "Dom 13 Dic",
+    "hora": "15:00",
+    "imagen": "img/2.jpg"
+  },
+  {
+    "id": 3,
+    "titulo": "Spot de Entrenamiento: Parque Urbano Central",
+    "categoria": "Spots",
+    "estadoTiempo": "reciente",
+    "fechaISO": "2026-12-18",
+    "lugar": "Pista Techada PUC, Miraflores",
+    "fecha": "Vie 18 Dic",
+    "hora": "16:00",
+    "imagen": "img/3.jpg"
+  },
+  {
+    "id": 4,
+    "titulo": "Batalla 1vs1 All Styles La Paz",
+    "categoria": "Batallas y Jams",
+    "estadoTiempo": "reciente",
+    "fechaISO": "2026-12-20",
+    "lugar": "Teatro al Aire Libre",
+    "fecha": "Dom 20 Dic",
+    "hora": "14:00",
+    "imagen": "img/4.jpg"
+  },
+  {
+    "id": 5,
+    "titulo": "Intensivo de Toprock y Musicalidad",
+    "categoria": "Talleres",
+    "estadoTiempo": "pasado",
+    "fechaISO": "2026-11-21",
+    "lugar": "Casa de la Cultura",
+    "fecha": "Sáb 21 Nov",
+    "hora": "16:00",
+    "imagen": "img/cat-talleres.jpg"
+  },
+  {
+    "id": 6,
+    "titulo": "Jam Aniversario Escena Paceña",
+    "categoria": "Batallas y Jams",
+    "estadoTiempo": "pasado",
+    "fechaISO": "2026-11-07",
+    "lugar": "Plaza Camacho",
+    "fecha": "Sáb 07 Nov",
+    "hora": "18:00",
+    "imagen": "img/huaskar.jpg"
+  }
+]

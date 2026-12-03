@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda | LA ESQUINA</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0" />
+  <link href="https://fonts.googleapis.com/css2?family=Fascinate+Inline&family=Luckiest+Guy&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .tabs-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .tab-pill {
+      background-color: #46328a; color: var(--white); border: none;
+      padding: 7px 14px; border-radius: 999px; font-family: var(--font-body);
+      font-size: 0.74rem; font-weight: 700; cursor: pointer; transition: 0.15s;
+    }
+    .tab-pill.active, .tab-pill:hover { background-color: var(--header-bg); color: var(--header-purple); }
+    
+    /* ESTILOS DEL CALENDARIO (WIREFRAME) */
+    .cal-header-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .cal-month-title {
+      font-size: 1.05rem; font-weight: 700; color: var(--white);
+    }
+    .cal-controls {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .btn-cal-hoy {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25);
+      color: var(--white); padding: 4px 10px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-cal-hoy:hover { border-color: var(--header-bg); color: var(--header-bg); }
+    .cal-nav-btn {
+      background: none; border: none; color: var(--white); cursor: pointer;
+      display: flex; align-items: center; padding: 2px;
+    }
+    .cal-nav-btn:hover { color: var(--header-bg); }
+
+    .cal-weekdays, .cal-days-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); text-align: center;
+    }
+    .cal-weekdays {
+      font-size: 0.72rem; font-weight: 700; color: var(--header-cyan);
+      margin-bottom: 10px;
+    }
+    .cal-days-grid { gap: 6px; margin-bottom: 24px; }
+    .cal-day-btn {
+      background: transparent; border: 1px solid transparent; color: var(--white);
+      height: 40px; border-radius: 10px; font-family: var(--font-body);
+      font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; transition: 0.15s;
+    }
+    .cal-day-btn:hover { background: rgba(255,255,255,0.08); }
+    .cal-day-btn.selected {
+      background-color: var(--header-bg); color: var(--header-purple); font-weight: 800;
+    }
+    .cal-dot {
+      width: 5px; height: 5px; border-radius: 50%; background-color: var(--header-bg);
+      margin-top: 2px;
+    }
+    .cal-day-btn.selected .cal-dot { background-color: var(--header-purple); }
+
+    /* PANEL INFERIOR DEL DÍA SELECCIONADO */
+    .cal-results-panel {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .cal-selected-heading {
+      font-size: 0.98rem; font-weight: 700; color: var(--header-bg);
+      margin-bottom: 14px;
+    }
+
+    /* MAPA */
+    .map-box {
+      background: #16142e; border: 1.5px solid var(--header-cyan); border-radius: 16px;
+      overflow: hidden; margin-top: 10px;
+    }
+    .map-spots-list { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .spot-item { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--gray-text); }
+    .center-btn-box { text-align: center; margin-top: 24px; }
+  </style>
+</head>
+
+<body>
+
+  <header class="top-header">
+    <div class="header-left">
+      <a href="index.html" style="color: var(--header-purple); display:flex; align-items:center; text-decoration:none;">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </a>
+      <a href="index.html" class="logo">LA ESQUINA</a>
+    </div>
+    <div class="header-right">
+    <a href="anadir_evento.html" class="btn-outline-pill" style="text-decoration:none;">Añade tu evento</a>
+    <button class="icon-btn" aria-label="Notificaciones">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+      <button class="icon-btn" aria-label="Perfil">
+        <span class="material-symbols-outlined">account_circle</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 4 PESTAÑAS -->
+    <div class="tabs-bar">
+      <button class="tab-pill active" data-tab="reciente">RECIENTES</button>
+      <button class="tab-pill" data-tab="pasado">PASADOS</button>
+      <button class="tab-pill" data-tab="calendarios">CALENDARIOS</button>
+      <button class="tab-pill" data-tab="mapa">MAPA</button>
+    </div>
+
+    <!-- 1. VISTA EVENTOS (RECIENTES / PASADOS) -->
+    <div id="vista-eventos">
+      <div id="grid-agenda" class="events-grid"></div>
+      <div class="center-btn-box">
+        <button id="btn-cargar-mas" class="btn-pill-orange">CARGAR MÁS</button>
+      </div>
+    </div>
+
+    <!-- 2. VISTA CALENDARIO INTERACTIVO -->
+    <div id="vista-calendario" class="hidden">
+      <div class="cal-header-bar">
+        <span id="cal-mes-anio" class="cal-month-title">Diciembre 2026</span>
+        <div class="cal-controls">
+          <button id="btn-cal-hoy" class="btn-cal-hoy">HOY</button>
+          <button id="btn-cal-prev" class="cal-nav-btn" aria-label="Mes anterior">
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+          <button id="btn-cal-next" class="cal-nav-btn" aria-label="Mes siguiente">
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="cal-weekdays">
+        <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+      </div>
+      <div id="cal-days-grid" class="cal-days-grid"></div>
+
+      <!-- PANEL INFERIOR CON EVENTOS DE LA FECHA ELEGIDA -->
+      <div class="cal-results-panel">
+        <h3 id="cal-fecha-titulo" class="cal-selected-heading">Dic, Sáb, 12</h3>
+        <div id="cal-eventos-dia" class="events-grid"></div>
+      </div>
+    </div>
+
+    <!-- 3. VISTA MAPA DE SPOTS DE LA PAZ -->
+    <div id="vista-mapa" class="hidden">
+      <h2 class="section-title-cyan" style="margin-bottom:12px;">SPOTS VERIFICADOS EN LA PAZ</h2>
+      <div class="map-box">
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-68.1480%2C-16.5120%2C-68.1180%2C-16.4920&layer=mapnik&marker=-16.4958%2C-68.1375"
+          style="width:100%; height:280px; border:0;" loading="lazy">
+        </iframe>
+        <div class="map-spots-list">
+          <div class="spot-item"><span class="material-symbols-outlined" style="color:var(--header-bg)">location_on</span> <strong>Plaza San Francisco:</strong> Cyphers y ensayos abiertos (Tardes)</div>
+          <div class="spot-item"><span class="material-symbols-outlined" style="color:var(--header-bg)">location_on</span> <strong>Pasaje Monoblock UMSA:</strong> Entrenamiento Breaking y Popping</div>
+          <div class="spot-item"><span class="material-symbols-outlined" style="color:var(--header-bg)">location_on</span> <strong>Parque Urbano Central (PUC):</strong> Zona techada de práctica</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="logo-footer">LA ESQUINA</div>
+      <p class="footer-desc">Crea tu perfil de prosumidor y recibe alertas en tiempo real.</p>
+      <p class="footer-highlight">No te pierdas ningún jam.</p>
+      <small class="footer-copy">© 2026 LA ESQUINA — La Paz, Bolivia</small>
+    </div>
+  </footer>
+
+  <script>
+    let todosEventos = [];
+    let limite = 3;
+    let tabActual = 'reciente';
+
+    // Estado del Calendario (Inicia en Diciembre 2026, día 12 seleccionado como en tu wireframe)
+    let calYear = 2026;
+    let calMonth = 11; // 0 = Enero, 11 = Diciembre
+    let fechaSeleccionadaISO = '2026-12-12';
+
+    const nombresMeses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+    const nombresMesCorto = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+    const nombresDiaCorto = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+
+    async function iniciarAgenda() {
+      const res = await fetch('eventos.json');
+      todosEventos = await res.json();
+      renderizarVista();
+    }
+
+    function crearTarjetaHTML(ev) {
+      return `
+        <article class="event-card-visual">
+          <div class="event-img-wrapper"><img src="${ev.imagen}" alt="${ev.titulo}" /></div>
+          <div class="event-info-bar">
+            <h3>${ev.titulo}</h3>
+            <div class="event-location-row">
+              <span class="material-symbols-outlined">location_on</span>
+              <span>${ev.lugar} | ${ev.fecha}, ${ev.hora}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderizarVista() {
+      const vistaEventos = document.getElementById('vista-eventos');
+      const vistaCalendario = document.getElementById('vista-calendario');
+      const vistaMapa = document.getElementById('vista-mapa');
+
+      vistaEventos.classList.add('hidden');
+      vistaCalendario.classList.add('hidden');
+      vistaMapa.classList.add('hidden');
+
+      if (tabActual === 'mapa') {
+        vistaMapa.classList.remove('hidden');
+        return;
+      }
+
+      if (tabActual === 'calendarios') {
+        vistaCalendario.classList.remove('hidden');
+        renderizarCalendario();
+        return;
+      }
+
+      // Recientes o Pasados
+      vistaEventos.classList.remove('hidden');
+      const grid = document.getElementById('grid-agenda');
+      const btnMas = document.getElementById('btn-cargar-mas');
+      grid.innerHTML = '';
+
+      const filtrados = todosEventos.filter(e => e.estadoTiempo === tabActual);
+      filtrados.slice(0, limite).forEach(ev => {
+        grid.innerHTML += crearTarjetaHTML(ev);
+      });
+
+      btnMas.style.display = limite >= filtrados.length ? 'none' : 'inline-flex';
+    }
+
+    function renderizarCalendario() {
+      document.getElementById('cal-mes-anio').textContent = `${nombresMeses[calMonth]} ${calYear}`;
+      const gridDias = document.getElementById('cal-days-grid');
+      gridDias.innerHTML = '';
+
+      // Primer día del mes (ajustado para que la semana empiece en Lunes)
+      let primerDiaSemana = new Date(calYear, calMonth, 1).getDay();
+      primerDiaSemana = primerDiaSemana === 0 ? 6 : primerDiaSemana - 1;
+
+      const totalDiasMes = new Date(calYear, calMonth + 1, 0).getDate();
+
+      // Espacios vacíos antes del día 1
+      for (let i = 0; i < primerDiaSemana; i++) {
+        gridDias.innerHTML += `<div></div>`;
+      }
+
+      // Botones de los días
+      for (let dia = 1; dia <= totalDiasMes; dia++) {
+        const mesStr = String(calMonth + 1).padStart(2, '0');
+        const diaStr = String(dia).padStart(2, '0');
+        const iso = `${calYear}-${mesStr}-${diaStr}`;
+
+        const tieneEvento = todosEventos.some(ev => ev.fechaISO === iso);
+        const esSeleccionado = fechaSeleccionadaISO === iso;
+
+        const btn = document.createElement('button');
+        btn.className = `cal-day-btn ${esSeleccionado ? 'selected' : ''}`;
+        btn.innerHTML = `
+          <span>${dia}</span>
+          ${tieneEvento ? '<span class="cal-dot"></span>' : ''}
+        `;
+        btn.addEventListener('click', () => {
+          fechaSeleccionadaISO = iso;
+          renderizarCalendario();
+        });
+        gridDias.appendChild(btn);
+      }
+
+      // Actualizar encabezado del día seleccionado (ej. "Dic, Sáb, 12")
+      const [y, m, d] = fechaSeleccionadaISO.split('-').map(Number);
+      const fechaObj = new Date(y, m - 1, d);
+      const textoEncabezado = `${nombresMesCorto[m - 1]}, ${nombresDiaCorto[fechaObj.getDay()]}, ${d}`;
+      document.getElementById('cal-fecha-titulo').textContent = textoEncabezado;
+
+      // Filtrar eventos de ese día
+      const contenedorDia = document.getElementById('cal-eventos-dia');
+      contenedorDia.innerHTML = '';
+      const eventosDelDia = todosEventos.filter(ev => ev.fechaISO === fechaSeleccionadaISO);
+
+      if (eventosDelDia.length === 0) {
+        contenedorDia.innerHTML = `<p style="color:var(--gray-text); font-size:0.86rem;">No hay eventos programados para esta fecha.</p>`;
+      } else {
+        eventosDelDia.forEach(ev => {
+          contenedorDia.innerHTML += crearTarjetaHTML(ev);
+        });
+      }
+    }
+
+    // Controles de pestañas
+    document.querySelectorAll('.tab-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        tabActual = btn.dataset.tab;
+        limite = 3;
+        renderizarVista();
+      });
+    });
+
+    // Controles del calendario (<, >, HOY)
+    document.getElementById('btn-cal-prev').addEventListener('click', () => {
+      calMonth--;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      renderizarCalendario();
+    });
+
+    document.getElementById('btn-cal-next').addEventListener('click', () => {
+      calMonth++;
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderizarCalendario();
+    });
+
+    document.getElementById('btn-cal-hoy').addEventListener('click', () => {
+      calYear = 2026;
+      calMonth = 11;
+      fechaSeleccionadaISO = '2026-12-03';
+      renderizarCalendario();
+    });
+
+    document.getElementById('btn-cargar-mas').addEventListener('click', () => {
+      limite += 3;
+      renderizarVista();
+    });
+
+    iniciarAgenda();
+  </script>
+</body>
+</html>
