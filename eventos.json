@@ -7,8 +7,18 @@
     "fechaISO": "2026-12-12",
     "lugar": "Plaza San Francisco",
     "fecha": "Sáb 12 Dic",
-    "hora": "17:30",
-    "imagen": "img/1.jpg"
+    "hora": "17:30 - 19:30",
+    "imagen": "img/1.jpg",
+    "precio": "Gratis (Aporte voluntario)",
+    "organizador": "Huaskar & Crew La Paz",
+    "descripcion": "Sesión intensiva abierta enfocada en los fundamentos del Locking: musicalidad funk, puntos (points), bloqueos (locks), ritmo y expresión escénica en círculo. Abierto tanto a principiantes como a bailarines con experiencia.",
+    "detalles": [
+      "<strong>Nivel:</strong> Todos los niveles (principiantes bienvenidos).",
+      "<strong>Qué traer:</strong> Ropa cómoda, zapatillas con buena amortiguación y agua.",
+      "<strong>Dinámica:</strong> 60 min de técnica + 45 min de cypher abierto con DJ en vivo."
+    ],
+    "referencia": "Punto de encuentro: Atrio lateral de la Basílica de San Francisco, Centro, La Paz.",
+    "mapa": "https://www.openstreetmap.org/export/embed.html?bbox=-68.1398%2C-16.4982%2C-68.1342%2C-16.4945&layer=mapnik&marker=-16.4963%2C-68.1370"
   },
   {
     "id": 2,
@@ -18,8 +28,18 @@
     "fechaISO": "2026-12-13",
     "lugar": "Pasaje Monoblock UMSA",
     "fecha": "Dom 13 Dic",
-    "hora": "15:00",
-    "imagen": "img/2.jpg"
+    "hora": "15:00 - 18:30",
+    "imagen": "img/2.jpg",
+    "precio": "Entrada Libre",
+    "organizador": "Marco 'Kael' Flores",
+    "descripcion": "Encuentro abierto de práctica y cyphers de Breaking y Footwork en el clásico spot universitario de El Prado. Rondas libres sin eliminación para compartir pasos, transiciones y musicalidad.",
+    "detalles": [
+      "<strong>Estilo:</strong> Breaking, Toprock y Footwork.",
+      "<strong>Requisitos:</strong> Traer parlante portátil si deseas compartir tus beats.",
+      "<strong>Ambiente:</strong> Sesión comunitaria de intercambio y entrenamiento."
+    ],
+    "referencia": "Punto de encuentro: Explanada del Monoblock Central UMSA, Av. Villazón, La Paz.",
+    "mapa": "https://www.openstreetmap.org/export/embed.html?bbox=-68.1325%2C-16.5065%2C-68.1275%2C-16.5030&layer=mapnik&marker=-16.5048%2C-68.1300"
   },
   {
     "id": 3,
@@ -29,8 +49,18 @@
     "fechaISO": "2026-12-18",
     "lugar": "Pista Techada PUC, Miraflores",
     "fecha": "Vie 18 Dic",
-    "hora": "16:00",
-    "imagen": "img/3.jpg"
+    "hora": "16:00 - 20:00",
+    "imagen": "img/3.jpg",
+    "precio": "Acceso Gratuito",
+    "organizador": "Comunidad Hip-Hop La Paz",
+    "descripcion": "Espacio público techado con piso liso ideal para ensayos grupales, montaje de coreografías y sesiones de piso sin depender del clima paceño.",
+    "detalles": [
+      "<strong>Superficie:</strong> Cemento pulido bajo techo.",
+      "<strong>Iluminación:</strong> Disponible hasta las 20:30 hrs.",
+      "<strong>Normas del spot:</strong> Mantener el espacio limpio y respetar los turnos de sonido."
+    ],
+    "referencia": "Punto de encuentro: Pista techada frente a las canchas del Parque Urbano Central, Miraflores.",
+    "mapa": "https://www.openstreetmap.org/export/embed.html?bbox=-68.1310%2C-16.5020%2C-68.1250%2C-16.4985&layer=mapnik&marker=-16.5002%2C-68.1280"
   },
   {
     "id": 4,
@@ -40,8 +70,123 @@
     "fechaISO": "2026-12-20",
     "lugar": "Teatro al Aire Libre",
     "fecha": "Dom 20 Dic",
-    "hora": "14:00",
-    "imagen": "img/4.jpg"
+    "hora": "14:00 - 20:00",
+    "imagen": "img/4.jpg",
+    "precio": "Bs. 15 (Competidores) / Público Gratis",
+    "organizador": "Colectivo Altura Urbana",
+    "descripcion": "Competencia 1vs1 abierta a todos los estilos urbanos (Breaking, Hip-Hop, Popping, Locking, House) con filtros en cypher y llaves eliminatorias con jurado nacional.",
+    "detalles": [
+      "<strong>Inscripciones:</strong> En puerta desde las 13:30 hrs.",
+      "<strong>Premio:</strong> Pozo acumulado + reconocimiento de la escena.",
+      "<strong>Música:</strong> DJ en vivo con funk, breaks, boom bap y electro."
+    ],
+    "referencia": "Punto de encuentro: Explanada de ingreso al Teatro al Aire Libre Jaime Laredo, La Paz.",
+    "mapa": "https://www.openstreetmap.org/export/embed.html?bbox=-68.1290%2C-16.5045%2C-68.1235%2C-16.5010&layer=mapnik&marker=-16.5028%2C-68.1262"
+  },
+  {
+    "id": 7,
+    "titulo": "Laboratorio de Popping & Animation",
+    "categoria": "Talleres",
+    "estadoTiempo": "reciente",
+    "fechaISO": "2026-12-15",
+    "lugar": "Centro Cultural de España (CCELP)",
+    "fecha": "Mar 15 Dic",
+    "hora": "18:00 - 20:00",
+    "imagen": "img/5.jpg",
+    "precio": "Gratis con registro previo",
+    "organizador": "Illimani Funk Collective",
+    "descripcion": "Práctica guiada enfocada en control muscular (hits), aislamiento corporal, waving y construcción de texturas sobre beats de electro-funk clásico.",
+    "detalles": [
+      "<strong>Nivel:</strong> Intermedio y principiantes con nociones básicas.",
+      "<strong>Cupos:</strong> 25 participantes por orden de llegada.",
+      "<strong>Incluye:</strong> Sesión de preguntas y cypher de cierre."
+    ],
+    "referencia": "Punto de encuentro: Patio interior CCELP, Av. Camacho #1484, La Paz.",
+    "mapa": "https://www.openstreetmap.org/export/embed.html?bbox=-68.1365%2C-16.5005%2C-68.1315%2C-16.4970&layer=mapnik&marker=-16.4988%2C-68.1340"
+  },
+  {
+    "id": 8,
+    "titulo": "Spot Verificado: Explanada Teleférico Rojo",
+    "categoria": "Spots",
+    "estadoTiempo": "reciente",
+    "fechaISO": "2026-12-16",
+    "lugar": "Estación Central (Ex-Enfe)",
+    "fecha": "Mié 16 Dic",
+    "hora": "16:30 - 20:30",
+    "imagen": "img/6.jpg",
+    "precio": "Acceso Gratuito",
+    "organizador": "B-Boys Zona Norte",
+    "descripcion": "Amplia explanada abierta con piso de loseta lisa, punto de encuentro habitual entre bailarines de La Paz y El Alto para entrenar powermoves y cyphers.",
+    "detalles": [
+      "<strong>Superficie:</strong> Loseta amplia y nivelada.",
+      "<strong>Seguridad:</strong> Zona transitada e iluminada por la estación.",
+      "<strong>Horario recomendado:</strong> Miércoles y viernes desde las 16:30."
+    ],
+    "referencia": "Punto de encuentro: Plaza exterior de la Estación Central Línea Roja, Av. Manco Kapac.",
+    "mapa": "https://www.openstreetmap.org/export/embed.html?bbox=-68.1480%2C-16.4935%2C-68.1425%2C-16.4900&layer=mapnik&marker=-16.4918%2C-68.1452"
+  },
+  {
+    "id": 9,
+    "titulo": "Freestyle & Beatbox Street Jam",
+    "categoria": "Batallas y Jams",
+    "estadoTiempo": "reciente",
+    "fechaISO": "2026-12-22",
+    "lugar": "Plaza Bicentenario",
+    "fecha": "Mar 22 Dic",
+    "hora": "17:00 - 21:00",
+    "imagen": "img/7.jpg",
+    "precio": "Entrada Libre",
+    "organizador": "Rima de Altura & La Esquina",
+    "descripcion": "Círculo abierto de improvisación, beatbox en vivo y cypher de danza urbana para despedir el año conectando a MCs, beatmakers y b-boys.",
+    "detalles": [
+      "<strong>Formato:</strong> Micrófono abierto + rondas 2vs2 de exhibición.",
+      "<strong>Sonido:</strong> Amplificación autónoma en plaza.",
+      "<strong>Convocatoria:</strong> Abierta a todo público."
+    ],
+    "referencia": "Punto de encuentro: Fuente central de la Plaza Bicentenario, frente al Monoblock UMSA.",
+    "mapa": "https://www.openstreetmap.org/export/embed.html?bbox=-68.1325%2C-16.5065%2C-68.1275%2C-16.5030&layer=mapnik&marker=-16.5048%2C-68.1300"
+  },
+  {
+    "id": 10,
+    "titulo": "Spot de Práctica: Plaza Abaroa",
+    "categoria": "Spots",
+    "estadoTiempo": "reciente",
+    "fechaISO": "2026-12-26",
+    "lugar": "Sopocachi, La Paz",
+    "fecha": "Sáb 26 Dic",
+    "hora": "15:00 - 19:00",
+    "imagen": "img/8.jpg",
+    "precio": "Acceso Gratuito",
+    "organizador": "Sopocachi Street Dance",
+    "descripcion": "Spot tranquilo rodeado de áreas verdes en el corazón de Sopocachi, ideal para sesiones de Hip-Hop Freestyle, House Dance y ensayos en grupo.",
+    "detalles": [
+      "<strong>Superficie:</strong> Baldosas de piedra en sector norte.",
+      "<strong>Ambiente:</strong> Familiar y relajado para practicar musicalidad.",
+      "<strong>Recomendación:</strong> Llevar calzado limpio y respetar el descanso vecinal."
+    ],
+    "referencia": "Punto de encuentro: Sector glorieta de la Plaza Abaroa, Calle 20 de Octubre, Sopocachi.",
+    "mapa": "https://www.openstreetmap.org/export/embed.html?bbox=-68.1300%2C-16.5130%2C-68.1245%2C-16.5095&layer=mapnik&marker=-16.5112%2C-68.1272"
+  },
+  {
+    "id": 11,
+    "titulo": "Clínica de House Dance & Footwork",
+    "categoria": "Talleres",
+    "estadoTiempo": "reciente",
+    "fechaISO": "2026-12-27",
+    "lugar": "Espacio Cultural Sopocachi",
+    "fecha": "Dom 27 Dic",
+    "hora": "11:00 - 13:30",
+    "imagen": "img/9.jpg",
+    "precio": "Bs. 25 (Incluye hidratación)",
+    "organizador": "Colectivo Groove Andino",
+    "descripcion": "Inmersión matutina en los pasos esenciales del House Dance: jacking, lofting, pas de bourrée y fluidez en el desplazamiento sobre ritmos afro-house y deep.",
+    "detalles": [
+      "<strong>Nivel:</strong> Todos los niveles.",
+      "<strong>Duración:</strong> 2 horas y media intensivas.",
+      "<strong>Qué traer:</strong> Toalla pequeña, agua y zapatillas ligeras."
+    ],
+    "referencia": "Punto de encuentro: Av. Ecuador esquina Fernando Guachalla, Sopocachi.",
+    "mapa": "https://www.openstreetmap.org/export/embed.html?bbox=-68.1315%2C-16.5115%2C-68.1260%2C-16.5080&layer=mapnik&marker=-16.5098%2C-68.1288"
   },
   {
     "id": 5,
@@ -51,8 +196,17 @@
     "fechaISO": "2026-11-21",
     "lugar": "Casa de la Cultura",
     "fecha": "Sáb 21 Nov",
-    "hora": "16:00",
-    "imagen": "img/cat-talleres.jpg"
+    "hora": "16:00 - 18:30",
+    "imagen": "img/10.jpg",
+    "precio": "Bs. 20 (Aporte cultural)",
+    "organizador": "B-Boy Tico & La Esquina",
+    "descripcion": "Taller finalizado enfocado en el vocabulario de pie, cambios de ritmo, acentos musicales y postura escénica dentro del círculo.",
+    "detalles": [
+      "<strong>Estado:</strong> Evento realizado con éxito.",
+      "<strong>Participantes:</strong> Más de 35 bailarines de La Paz y El Alto."
+    ],
+    "referencia": "Punto de encuentro: Salón principal, Casa Municipal de la Cultura Franz Tamayo.",
+    "mapa": "https://www.openstreetmap.org/export/embed.html?bbox=-68.1398%2C-16.4982%2C-68.1342%2C-16.4945&layer=mapnik&marker=-16.4963%2C-68.1370"
   },
   {
     "id": 6,
@@ -62,7 +216,36 @@
     "fechaISO": "2026-11-07",
     "lugar": "Plaza Camacho",
     "fecha": "Sáb 07 Nov",
-    "hora": "18:00",
-    "imagen": "img/huaskar.jpg"
+    "hora": "18:00 - 22:00",
+    "imagen": "img/11.jpg",
+    "precio": "Entrada Libre",
+    "organizador": "Unión Hip-Hop Bolivia",
+    "descripcion": "Encuentro conmemorativo celebrando un año más de cultura urbana en las calles de La Paz con exhibiciones de graffiti, freestyle, DJs y cyphers abiertos.",
+    "detalles": [
+      "<strong>Estado:</strong> Evento finalizado.",
+      "<strong>Elementos:</strong> Breaking, MCing, DJing y Graffiti en vivo."
+    ],
+    "referencia": "Punto de encuentro: Plaza Camacho, Av. Camacho esquina Bueno, La Paz.",
+    "mapa": "https://www.openstreetmap.org/export/embed.html?bbox=-68.1360%2C-16.5015%2C-68.1305%2C-16.4980&layer=mapnik&marker=-16.4998%2C-68.1332"
+  },
+  {
+    "id": 12,
+    "titulo": "Spot Histórico: Atrio de San Francisco (Sesión Octubre)",
+    "categoria": "Spots",
+    "estadoTiempo": "pasado",
+    "fechaISO": "2026-10-24",
+    "lugar": "Plaza San Francisco",
+    "fecha": "Sáb 24 Oct",
+    "hora": "16:00 - 20:00",
+    "imagen": "img/12.jpg",
+    "precio": "Acceso Gratuito",
+    "organizador": "Pioneros La Paz",
+    "descripcion": "Registro comunitario de la jornada abierta de entrenamiento y memoria histórica del Hip-Hop paceño en el atrio central.",
+    "detalles": [
+      "<strong>Estado:</strong> Registro archivado.",
+      "<strong>Spot activo:</strong> Disponible todos los fines de semana."
+    ],
+    "referencia": "Punto de encuentro: Atrio de San Francisco, Centro, La Paz.",
+    "mapa": "https://www.openstreetmap.org/export/embed.html?bbox=-68.1398%2C-16.4982%2C-68.1342%2C-16.4945&layer=mapnik&marker=-16.4963%2C-68.1370"
   }
 ]

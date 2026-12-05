@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notificaciones | LA ESQUINA</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0" />
+  <link href="https://fonts.googleapis.com/css2?family=Fascinate+Inline&family=Luckiest+Guy&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .notif-wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .notif-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .btn-mark-read {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--white);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+    .btn-mark-read:hover {
+      border-color: var(--header-bg);
+      color: var(--header-bg);
+    }
+
+    /* botones css */
+    .notif-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .notif-tab {
+      background-color: #46328a;
+      color: var(--white);
+      border: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .notif-tab.active, .notif-tab:hover {
+      background-color: var(--header-bg);
+      color: var(--header-purple);
+    }
+
+    /* LISTA DE NOTIFICACIONES */
+    .notif-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .notif-card {
+      background: #16142e;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      position: relative;
+    }
+    .notif-card.unread {
+      border-color: rgba(207, 254, 1, 0.45);
+      background: rgba(207, 254, 1, 0.05);
+    }
+    .notif-icon-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(0, 188, 200, 0.15);
+      color: var(--header-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .notif-card.unread .notif-icon-circle {
+      background: rgba(207, 254, 1, 0.18);
+      color: var(--header-bg);
+    }
+    .notif-content {
+      flex: 1;
+    }
+    .notif-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .notif-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .notif-time {
+      font-size: 0.72rem;
+      color: var(--gray-text);
+      white-space: nowrap;
+    }
+    .notif-desc {
+      font-size: 0.82rem;
+      color: var(--gray-text);
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+    .notif-link {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--header-cyan);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .notif-link:hover {
+      color: var(--header-bg);
+    }
+    .unread-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--header-bg);
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="top-header">
+    <div class="header-left">
+      <a href="index.html" style="color: var(--header-purple); display:flex; align-items:center; text-decoration:none;">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </a>
+      <a href="index.html" class="logo">LA ESQUINA</a>
+    </div>
+    <div class="header-right">
+      <a href="anadir_evento.html" class="btn-outline-pill" style="text-decoration:none;">Añade tu evento</a>
+      <a href="notificaciones.html" class="icon-btn" aria-label="Notificaciones" style="text-decoration:none;">
+        <span class="material-symbols-outlined">notifications</span>
+      </a>
+      <a href="perfil.html" class="icon-btn" aria-label="Perfil" style="text-decoration:none;">
+        <span class="material-symbols-outlined">account_circle</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notif-wrapper">
+      
+      <div class="notif-top-bar">
+        <h1 class="section-title-lime" style="margin:0;">NOTIFICACIONES</h1>
+        <button id="btn-marcar-leidas" class="btn-mark-read">
+          <span class="material-symbols-outlined" style="font-size:17px;">done_all</span>
+          <span>Marcar todo como leído</span>
+        </button>
+      </div>
+
+      <!-- PESTAÑAS DE FILTRO -->
+      <div class="notif-tabs">
+        <button class="notif-tab active" data-cat="todas">TODAS</button>
+        <button class="notif-tab" data-cat="eventos">JAMS Y EVENTOS</button>
+        <button class="notif-tab" data-cat="comunidad">COMUNIDAD</button>
+        <button class="notif-tab" data-cat="verificacion">VERIFICACIONES</button>
+      </div>
+
+      <!-- LISTA DINÁMICA DE ALERTAS -->
+      <div id="lista-notificaciones" class="notif-list"></div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="logo-footer">LA ESQUINA</div>
+      <p class="footer-desc">Crea tu perfil de prosumidor y recibe alertas en tiempo real.</p>
+      <p class="footer-highlight">No te pierdas ningún jam.</p>
+      <small class="footer-copy">© 2026 LA ESQUINA — La Paz, Bolivia</small>
+    </div>
+  </footer>
+
+  <script>
+    let notificaciones = [
+      {
+        id: 1,
+        categoria: 'eventos',
+        icono: 'event_available',
+        titulo: 'Nuevo taller cerca de ti',
+        descripcion: 'Huaskar confirmó el Taller de Locking en Plaza San Francisco para este Sáb 12 Dic a las 17:30.',
+        tiempo: 'Hace 25 min',
+        enlaceTexto: 'Ver en agenda',
+        enlaceUrl: 'agenda.html',
+        leida: false
+      },
+      {
+        id: 2,
+        categoria: 'verificacion',
+        icono: 'verified',
+        titulo: '¡Tu aporte fue verificado!',
+        descripcion: 'El equipo editorial aprobó tu registro del Spot: Monoblock UMSA con el sello de espacio verificado.',
+        tiempo: 'Hace 2 horas',
+        enlaceTexto: 'Ver en mi perfil',
+        enlaceUrl: 'perfil.html',
+        leida: false
+      },
+      {
+        id: 3,
+        categoria: 'comunidad',
+        icono: 'star',
+        titulo: 'Nuevo reconocimiento recibido',
+        descripcion: 'Andrea Peredo valoró tu aporte en el taller comunitario con 5 estrellas en reciprocidad.',
+        tiempo: 'Ayer',
+        enlaceTexto: 'Ir a Comunidad',
+        enlaceUrl: 'perfil.html',
+        leida: false
+      },
+      {
+        id: 4,
+        categoria: 'eventos',
+        icono: 'local_fire_department',
+        titulo: 'Recordatorio de Cypher',
+        descripcion: 'Mañana se arma la sesión de Cypher & Footwork en el Pasaje Monoblock UMSA (15:00).',
+        tiempo: 'Hace 2 días',
+        enlaceTexto: 'Ver mapa de spots',
+        enlaceUrl: 'agenda.html',
+        leida: true
+      }
+    ];
+
+    // javascript para eventos
+    const guardados = localStorage.getItem('la_esquina_eventos_v3');
+    if (guardados) {
+      const listaEventos = JSON.parse(guardados);
+      const extras = listaEventos.filter(ev => ev.id > 100);
+      extras.forEach(ev => {
+        notificaciones.unshift({
+          id: ev.id,
+          categoria: 'verificacion',
+          icono: 'check_circle',
+          titulo: 'Evento enviado a revisión',
+          descripcion: `Recibimos "${ev.titulo}" (${ev.fecha} en ${ev.lugar}). Ya está visible en la agenda.`,
+          tiempo: 'Recién',
+          enlaceTexto: 'Ver en agenda',
+          enlaceUrl: 'agenda.html',
+          leida: false
+        });
+      });
+    }
+
+    let filtroActual = 'todas';
+
+    function renderNotificaciones() {
+      const contenedor = document.getElementById('lista-notificaciones');
+      contenedor.innerHTML = '';
+
+      const filtradas = filtroActual === 'todas'
+        ? notificaciones
+        : notificaciones.filter(n => n.categoria === filtroActual);
+
+      if (filtradas.length === 0) {
+        contenedor.innerHTML = `<p style="color:var(--gray-text); font-size:0.86rem;">No tienes notificaciones en esta categoría.</p>`;
+        return;
+      }
+
+      filtradas.forEach(n => {
+        const card = document.createElement('article');
+        card.className = `notif-card ${n.leida ? '' : 'unread'}`;
+        card.innerHTML = `
+          <div class="notif-icon-circle">
+            <span class="material-symbols-outlined">${n.icono}</span>
+          </div>
+          <div class="notif-content">
+            <div class="notif-header-row">
+              <span class="notif-title">${n.titulo}</span>
+              <span class="notif-time">${n.tiempo}</span>
+            </div>
+            <p class="notif-desc">${n.descripcion}</p>
+            <a href="${n.enlaceUrl}" class="notif-link">
+              <span>${n.enlaceTexto}</span>
+              <span class="material-symbols-outlined" style="font-size:15px;">arrow_forward</span>
+            </a>
+          </div>
+          ${n.leida ? '' : '<span class="unread-dot" title="No leída"></span>'}
+        `;
+
+        // se marca como leída
+        card.addEventListener('click', () => {
+          n.leida = true;
+          renderNotificaciones();
+        });
+
+        contenedor.appendChild(card);
+      });
+    }
+
+    // Pestañas
+    document.querySelectorAll('.notif-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.notif-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filtroActual = btn.dataset.cat;
+        renderNotificaciones();
+      });
+    });
+
+    // Botón marcar todo como leído xd
+    document.getElementById('btn-marcar-leidas').addEventListener('click', () => {
+      notificaciones.forEach(n => n.leida = true);
+      renderNotificaciones();
+    });
+
+    renderNotificaciones();
+  </script>
+</body>
+</html>

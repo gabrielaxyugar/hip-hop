@@ -57,12 +57,11 @@
     </div>
     <div class="header-right">
     <a href="anadir_evento.html" class="btn-outline-pill" style="text-decoration:none;">Añade tu evento</a>
-    <button class="icon-btn" aria-label="Notificaciones">
+    <a href="notificaciones.html" class="icon-btn" aria-label="Notificaciones" style="text-decoration:none;">
         <span class="material-symbols-outlined">notifications</span>
-      </button>
-      <button class="icon-btn" aria-label="Perfil">
+      </a>
+      <a href="perfil.html" class="icon-btn" aria-label="Perfil" style="text-decoration:none;">
         <span class="material-symbols-outlined">account_circle</span>
-      </button>
     </div>
   </header>
 
@@ -85,18 +84,34 @@
       <button class="wiki-pill" data-cat="Movimiento">Movimiento</button>
     </div>
 
-    <!-- LISTA DE TÉRMINOS (SOLO TEXTO) -->
+    <!-- LISTA DE TÉRMINOS -->
     <div id="contenedor-wiki" class="wiki-list"></div>
   </main>
 
   <footer class="footer">
     <div class="footer-container">
       <div class="logo-footer">LA ESQUINA</div>
-      <p class="footer-desc">Diccionario abierto de la escena Hip-Hop paceña.</p>
+      <p class="footer-desc">
+        Recibe notificaciones de talleres, jams abiertos y cambios de spot en La Paz.
+      </p>
       <p class="footer-highlight">No te pierdas ningún jam.</p>
+
+      <form class="newsletter-form" id="form-alerta">
+        <input type="email" placeholder="Correo electrónico" required />
+        <input type="text" placeholder="Zona (ej. Miraflores, El Alto, Centro)" required />
+        <button type="submit" class="btn-footer-lime">Registrarme</button>
+      </form>
+
+      <div id="alerta-feedback" class="alerta-feedback hidden">
+        <span class="material-symbols-outlined">check_circle</span>
+        <span>Suscripción registrada correctamente.</span>
+      </div>
+
       <small class="footer-copy">© 2026 LA ESQUINA — La Paz, Bolivia</small>
     </div>
   </footer>
+
+  <!-- jAVa script para el glosario -->
 
   <script>
     const terminos = [

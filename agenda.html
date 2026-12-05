@@ -6,6 +6,7 @@
   <title>Agenda | LA ESQUINA</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0" />
   <link href="https://fonts.googleapis.com/css2?family=Fascinate+Inline&family=Luckiest+Guy&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="styles.css" />
   <style>
     .tabs-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
@@ -16,7 +17,7 @@
     }
     .tab-pill.active, .tab-pill:hover { background-color: var(--header-bg); color: var(--header-purple); }
     
-    /* ESTILOS DEL CALENDARIO (WIREFRAME) */
+    /* css DEL CALENDARIO */
     .cal-header-bar {
       display: flex; align-items: center; justify-content: space-between;
       margin-bottom: 18px;
@@ -49,7 +50,7 @@
     .cal-days-grid { gap: 6px; margin-bottom: 24px; }
     .cal-day-btn {
       background: transparent; border: 1px solid transparent; color: var(--white);
-      height: 40px; border-radius: 10px; font-family: var(--font-body);
+      height: 42px; border-radius: 10px; font-family: var(--font-body);
       font-size: 0.88rem; font-weight: 600; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       position: relative; transition: 0.15s;
@@ -76,19 +77,65 @@
       margin-bottom: 14px;
     }
 
-    /* MAPA */
+    /* MAPA CON PINES PINTADOS Y DETALLE ABAJO */
     .map-box {
       background: #16142e; border: 1.5px solid var(--header-cyan); border-radius: 16px;
       overflow: hidden; margin-top: 10px;
     }
+    #mapa-la-paz {
+      width: 100%;
+      height: 300px;
+      background: #1c2536;
+      z-index: 1;
+    }
     .map-spots-list { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-    .spot-item { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--gray-text); }
+    .spot-card-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.15s;
+    }
+    .spot-card-btn:hover, .spot-card-btn.activo {
+      border-color: var(--header-bg);
+      background: rgba(207, 254, 1, 0.08);
+    }
+    .spot-info-left {
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .spot-title {
+      font-size: 0.9rem; font-weight: 700; color: var(--white); display: block;
+    }
+    .spot-sub {
+      font-size: 0.8rem; color: var(--gray-text); line-height: 1.4; display: block; margin-top: 2px;
+    }
+    .spot-link-tag {
+      font-size: 0.72rem; font-weight: 700; color: var(--header-bg);
+      white-space: nowrap; text-decoration: none;
+    }
+
+    /* Pin personalizado pintado en el mapa */
+    .custom-pin {
+      width: 24px; height: 24px; border-radius: 50% 50% 50% 0;
+      background: #CFFE01; border: 3px solid #362487;
+      transform: rotate(-45deg);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+    }
+
+    .event-card-visual { cursor: pointer; }
     .center-btn-box { text-align: center; margin-top: 24px; }
   </style>
 </head>
 
 <body>
 
+  <!-- HEADER CONSISTENTE -->
   <header class="top-header">
     <div class="header-left">
       <a href="index.html" style="color: var(--header-purple); display:flex; align-items:center; text-decoration:none;">
@@ -97,30 +144,30 @@
       <a href="index.html" class="logo">LA ESQUINA</a>
     </div>
     <div class="header-right">
-    <a href="anadir_evento.html" class="btn-outline-pill" style="text-decoration:none;">Añade tu evento</a>
-    <button class="icon-btn" aria-label="Notificaciones">
+      <a href="anadir_evento.html" class="btn-outline-pill" style="text-decoration:none;">Añade tu evento</a>
+      <a href="notificaciones.html" class="icon-btn" aria-label="Notificaciones" style="text-decoration:none;">
         <span class="material-symbols-outlined">notifications</span>
-      </button>
-      <button class="icon-btn" aria-label="Perfil">
+      </a>
+      <a href="perfil.html" class="icon-btn" aria-label="Perfil" style="text-decoration:none;">
         <span class="material-symbols-outlined">account_circle</span>
-      </button>
+      </a>
     </div>
   </header>
 
   <main class="container">
     <!-- 4 PESTAÑAS -->
     <div class="tabs-bar">
-      <button class="tab-pill active" data-tab="reciente">RECIENTES</button>
-      <button class="tab-pill" data-tab="pasado">PASADOS</button>
-      <button class="tab-pill" data-tab="calendarios">CALENDARIOS</button>
-      <button class="tab-pill" data-tab="mapa">MAPA</button>
+      <button type="button" class="tab-pill active" data-tab="reciente">RECIENTES</button>
+      <button type="button" class="tab-pill" data-tab="pasado">PASADOS</button>
+      <button type="button" class="tab-pill" data-tab="calendarios">CALENDARIOS</button>
+      <button type="button" class="tab-pill" data-tab="mapa">MAPA</button>
     </div>
 
     <!-- 1. VISTA EVENTOS (RECIENTES / PASADOS) -->
     <div id="vista-eventos">
       <div id="grid-agenda" class="events-grid"></div>
       <div class="center-btn-box">
-        <button id="btn-cargar-mas" class="btn-pill-orange">CARGAR MÁS</button>
+        <button type="button" id="btn-cargar-mas" class="btn-pill-orange">CARGAR MÁS</button>
       </div>
     </div>
 
@@ -129,11 +176,11 @@
       <div class="cal-header-bar">
         <span id="cal-mes-anio" class="cal-month-title">Diciembre 2026</span>
         <div class="cal-controls">
-          <button id="btn-cal-hoy" class="btn-cal-hoy">HOY</button>
-          <button id="btn-cal-prev" class="cal-nav-btn" aria-label="Mes anterior">
+          <button type="button" id="btn-cal-hoy" class="btn-cal-hoy">HOY</button>
+          <button type="button" id="btn-cal-prev" class="cal-nav-btn" aria-label="Mes anterior">
             <span class="material-symbols-outlined">chevron_left</span>
           </button>
-          <button id="btn-cal-next" class="cal-nav-btn" aria-label="Mes siguiente">
+          <button type="button" id="btn-cal-next" class="cal-nav-btn" aria-label="Mes siguiente">
             <span class="material-symbols-outlined">chevron_right</span>
           </button>
         </div>
@@ -144,26 +191,18 @@
       </div>
       <div id="cal-days-grid" class="cal-days-grid"></div>
 
-      <!-- PANEL INFERIOR CON EVENTOS DE LA FECHA ELEGIDA -->
       <div class="cal-results-panel">
         <h3 id="cal-fecha-titulo" class="cal-selected-heading">Dic, Sáb, 12</h3>
         <div id="cal-eventos-dia" class="events-grid"></div>
       </div>
     </div>
 
-    <!-- 3. VISTA MAPA DE SPOTS DE LA PAZ -->
+    <!-- 3. VISTA MAPA DE SPOTS DE LA PAZ CON PINES PINTADOS -->
     <div id="vista-mapa" class="hidden">
-      <h2 class="section-title-cyan" style="margin-bottom:12px;">SPOTS VERIFICADOS EN LA PAZ</h2>
+      <h2 class="section-title-cyan" style="margin-bottom:12px;">SPOTS Y EVENTOS EN LA PAZ</h2>
       <div class="map-box">
-        <iframe
-          src="https://www.openstreetmap.org/export/embed.html?bbox=-68.1480%2C-16.5120%2C-68.1180%2C-16.4920&layer=mapnik&marker=-16.4958%2C-68.1375"
-          style="width:100%; height:280px; border:0;" loading="lazy">
-        </iframe>
-        <div class="map-spots-list">
-          <div class="spot-item"><span class="material-symbols-outlined" style="color:var(--header-bg)">location_on</span> <strong>Plaza San Francisco:</strong> Cyphers y ensayos abiertos (Tardes)</div>
-          <div class="spot-item"><span class="material-symbols-outlined" style="color:var(--header-bg)">location_on</span> <strong>Pasaje Monoblock UMSA:</strong> Entrenamiento Breaking y Popping</div>
-          <div class="spot-item"><span class="material-symbols-outlined" style="color:var(--header-bg)">location_on</span> <strong>Parque Urbano Central (PUC):</strong> Zona techada de práctica</div>
-        </div>
+        <div id="mapa-la-paz"></div>
+        <div class="map-spots-list" id="lista-spots-mapa"></div>
       </div>
     </div>
   </main>
@@ -177,29 +216,67 @@
     </div>
   </footer>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     let todosEventos = [];
-    let limite = 3;
+    let limite = 4;
     let tabActual = 'reciente';
+    let mapaInstancia = null;
 
-    // Estado del Calendario (Inicia en Diciembre 2026, día 12 seleccionado como en tu wireframe)
     let calYear = 2026;
-    let calMonth = 11; // 0 = Enero, 11 = Diciembre
+    let calMonth = 11;
     let fechaSeleccionadaISO = '2026-12-12';
 
     const nombresMeses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
     const nombresMesCorto = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
     const nombresDiaCorto = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 
+    const spotsGeolocalizados = [
+      {
+        idEvento: 1,
+        coords: [-16.4963, -68.1370],
+        spot: 'Plaza San Francisco',
+        evento: 'Taller de Locking con Huaskar (Sáb 12 Dic, 17:30)',
+        detalle: 'Sesión abierta de musicalidad funk, bloqueos y cypher en el atrio lateral.'
+      },
+      {
+        idEvento: 2,
+        coords: [-16.5048, -68.1300],
+        spot: 'Pasaje Monoblock UMSA',
+        evento: 'Cypher & Footwork Session (Dom 13 Dic, 15:00)',
+        detalle: 'Entrenamiento libre de Breaking, Toprock y Footwork sobre piso liso.'
+      },
+      {
+        idEvento: 3,
+        coords: [-16.5002, -68.1280],
+        spot: 'Parque Urbano Central (PUC)',
+        evento: 'Batalla 1vs1 All Styles (Vie 18 Dic, 18:00)',
+        detalle: 'Competencia 1vs1 abierta a todos los estilos urbanos en el anfiteatro.'
+      }
+    ];
+
     async function iniciarAgenda() {
-      const res = await fetch('eventos.json');
-      todosEventos = await res.json();
+      try {
+        const res = await fetch('eventos.json');
+        todosEventos = await res.json();
+      } catch (e) {
+        todosEventos = [];
+      }
+
+      const guardados = JSON.parse(localStorage.getItem('la_esquina_eventos_v3') || '[]');
+      guardados.forEach(ev => {
+        if (!todosEventos.some(t => t.id === ev.id)) {
+          todosEventos.unshift(ev);
+        }
+      });
+
       renderizarVista();
     }
 
     function crearTarjetaHTML(ev) {
+      const idDestino = ev.id || 1;
       return `
-        <article class="event-card-visual">
+        <article class="event-card-visual" onclick="window.location.href='evento.html?id=${idDestino}'">
           <div class="event-img-wrapper"><img src="${ev.imagen}" alt="${ev.titulo}" /></div>
           <div class="event-info-bar">
             <h3>${ev.titulo}</h3>
@@ -223,6 +300,7 @@
 
       if (tabActual === 'mapa') {
         vistaMapa.classList.remove('hidden');
+        iniciarMapaConPines();
         return;
       }
 
@@ -232,7 +310,6 @@
         return;
       }
 
-      // Recientes o Pasados
       vistaEventos.classList.remove('hidden');
       const grid = document.getElementById('grid-agenda');
       const btnMas = document.getElementById('btn-cargar-mas');
@@ -251,18 +328,14 @@
       const gridDias = document.getElementById('cal-days-grid');
       gridDias.innerHTML = '';
 
-      // Primer día del mes (ajustado para que la semana empiece en Lunes)
       let primerDiaSemana = new Date(calYear, calMonth, 1).getDay();
       primerDiaSemana = primerDiaSemana === 0 ? 6 : primerDiaSemana - 1;
-
       const totalDiasMes = new Date(calYear, calMonth + 1, 0).getDate();
 
-      // Espacios vacíos antes del día 1
       for (let i = 0; i < primerDiaSemana; i++) {
         gridDias.innerHTML += `<div></div>`;
       }
 
-      // Botones de los días
       for (let dia = 1; dia <= totalDiasMes; dia++) {
         const mesStr = String(calMonth + 1).padStart(2, '0');
         const diaStr = String(dia).padStart(2, '0');
@@ -272,6 +345,7 @@
         const esSeleccionado = fechaSeleccionadaISO === iso;
 
         const btn = document.createElement('button');
+        btn.type = 'button';
         btn.className = `cal-day-btn ${esSeleccionado ? 'selected' : ''}`;
         btn.innerHTML = `
           <span>${dia}</span>
@@ -284,13 +358,10 @@
         gridDias.appendChild(btn);
       }
 
-      // Actualizar encabezado del día seleccionado (ej. "Dic, Sáb, 12")
       const [y, m, d] = fechaSeleccionadaISO.split('-').map(Number);
       const fechaObj = new Date(y, m - 1, d);
-      const textoEncabezado = `${nombresMesCorto[m - 1]}, ${nombresDiaCorto[fechaObj.getDay()]}, ${d}`;
-      document.getElementById('cal-fecha-titulo').textContent = textoEncabezado;
+      document.getElementById('cal-fecha-titulo').textContent = `${nombresMesCorto[m - 1]}, ${nombresDiaCorto[fechaObj.getDay()]}, ${d}`;
 
-      // Filtrar eventos de ese día
       const contenedorDia = document.getElementById('cal-eventos-dia');
       contenedorDia.innerHTML = '';
       const eventosDelDia = todosEventos.filter(ev => ev.fechaISO === fechaSeleccionadaISO);
@@ -304,18 +375,72 @@
       }
     }
 
-    // Controles de pestañas
+    function iniciarMapaConPines() {
+      const listaContenedor = document.getElementById('lista-spots-mapa');
+      listaContenedor.innerHTML = '';
+
+      spotsGeolocalizados.forEach((item, idx) => {
+        const btnSpot = document.createElement('div');
+        btnSpot.className = `spot-card-btn ${idx === 0 ? 'activo' : ''}`;
+        btnSpot.innerHTML = `
+          <div class="spot-info-left">
+            <span class="material-symbols-outlined" style="color:var(--header-bg); margin-top:2px;">location_on</span>
+            <div>
+              <span class="spot-title">${item.spot} — <span style="color:var(--header-cyan);">${item.evento}</span></span>
+              <span class="spot-sub">${item.detalle}</span>
+            </div>
+          </div>
+          <a href="evento.html?id=${item.idEvento}" class="spot-link-tag">Ver evento →</a>
+        `;
+        listaContenedor.appendChild(btnSpot);
+      });
+
+      setTimeout(() => {
+        if (!mapaInstancia && typeof L !== 'undefined') {
+          mapaInstancia = L.map('mapa-la-paz').setView([-16.5005, -68.1320], 15);
+          L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap'
+          }).addTo(mapaInstancia);
+
+          const iconoLima = L.divIcon({
+            className: '',
+            html: '<div class="custom-pin"></div>',
+            iconSize: [24, 24],
+            iconAnchor: [12, 24]
+          });
+
+          const marcadores = spotsGeolocalizados.map(item => {
+            const m = L.marker(item.coords, { icon: iconoLima }).addTo(mapaInstancia);
+            m.bindPopup(`<strong>${item.spot}</strong><br>${item.evento}`);
+            return m;
+          });
+
+          document.querySelectorAll('.spot-card-btn').forEach((card, i) => {
+            card.addEventListener('click', (e) => {
+              if (e.target.closest('a')) return;
+              document.querySelectorAll('.spot-card-btn').forEach(b => b.classList.remove('activo'));
+              card.classList.add('activo');
+              mapaInstancia.flyTo(spotsGeolocalizados[i].coords, 16);
+              marcadores[i].openPopup();
+            });
+          });
+        } else if (mapaInstancia) {
+          mapaInstancia.invalidateSize();
+        }
+      }, 100);
+    }
+
     document.querySelectorAll('.tab-pill').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-pill').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         tabActual = btn.dataset.tab;
-        limite = 3;
+        limite = 4;
         renderizarVista();
       });
     });
 
-    // Controles del calendario (<, >, HOY)
     document.getElementById('btn-cal-prev').addEventListener('click', () => {
       calMonth--;
       if (calMonth < 0) { calMonth = 11; calYear--; }
@@ -331,12 +456,12 @@
     document.getElementById('btn-cal-hoy').addEventListener('click', () => {
       calYear = 2026;
       calMonth = 11;
-      fechaSeleccionadaISO = '2026-12-03';
+      fechaSeleccionadaISO = '2026-12-04';
       renderizarCalendario();
     });
 
     document.getElementById('btn-cargar-mas').addEventListener('click', () => {
-      limite += 3;
+      limite += 4;
       renderizarVista();
     });
 

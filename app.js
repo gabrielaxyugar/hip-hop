@@ -1,11 +1,9 @@
-
 const btnMenu = document.getElementById('btn-menu');
 const mobileDrawer = document.getElementById('mobile-drawer');
 
 btnMenu.addEventListener('click', () => {
   mobileDrawer.classList.toggle('open');
 });
-
 
 const listaEventosEl = document.getElementById('lista-eventos');
 let eventos = [];
@@ -33,6 +31,8 @@ function renderizarEventos() {
   eventos.forEach((ev) => {
     const card = document.createElement('article');
     card.className = 'event-card-visual';
+    card.style.cursor = 'pointer';
+    card.onclick = () => location.href = `evento.html?id=${ev.id}`;
 
     card.innerHTML = `
       <div class="event-img-wrapper">

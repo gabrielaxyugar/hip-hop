@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalle del Evento | LA ESQUINA</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0" />
+  <link href="https://fonts.googleapis.com/css2?family=Fascinate+Inline&family=Luckiest+Guy&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .event-detail-wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .event-hero-banner {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid rgba(207, 254, 1, 0.35);
+      margin-bottom: 22px;
+      background-color: #16142e;
+    }
+    .event-hero-banner img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      display: block;
+    }
+    .event-badge-cat {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background-color: var(--header-bg);
+      color: var(--header-purple);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .event-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .event-main-title {
+      font-family: var(--font-display, 'Luckiest Guy', cursive);
+      font-size: 1.8rem;
+      color: var(--header-bg);
+      letter-spacing: 0.8px;
+      line-height: 1.15;
+    }
+    .event-share-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--white);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .event-share-btn:hover {
+      border-color: var(--header-bg);
+      color: var(--header-bg);
+    }
+
+    /* TARJETAS DE FICHA TÉCNICA (FECHA, HORA, LUGAR, PRECIO) */
+    .event-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .meta-box {
+      background: #16142e;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .meta-box .material-symbols-outlined {
+      color: var(--header-cyan);
+      font-size: 24px;
+    }
+    .meta-label {
+      font-size: 0.72rem;
+      color: var(--gray-text);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      display: block;
+    }
+    .meta-value {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .meta-value.price-highlight {
+      color: var(--header-bg);
+    }
+
+    /* ORGANIZADOR VERIFICADO */
+    .organizer-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .organizer-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .organizer-info .material-symbols-outlined {
+      font-size: 38px;
+      color: var(--header-bg);
+    }
+    .organizer-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .organizer-role {
+      font-size: 0.76rem;
+      color: var(--gray-text);
+    }
+
+    /* DESCRIPCIÓN Y REQUISITOS */
+    .detail-block {
+      margin-bottom: 24px;
+    }
+    .detail-block h2 {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--header-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    .detail-block p, .detail-block ul {
+      font-size: 0.88rem;
+      color: var(--gray-text);
+      line-height: 1.6;
+    }
+    .detail-block ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    /* MAPA DE UBICACIÓN */
+    .map-frame-box {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid rgba(0, 188, 200, 0.4);
+      margin-top: 10px;
+    }
+    .map-frame-box iframe {
+      width: 100%;
+      height: 230px;
+      border: 0;
+      display: block;
+    }
+
+    /* BOTÓN PRINCIPAL DE ASISTENCIA */
+    .cta-asistir-bar {
+      display: flex;
+      gap: 12px;
+      margin: 28px 0 16px;
+    }
+    .btn-asistir-primary {
+      flex: 1;
+      background-color: var(--header-bg);
+      color: var(--header-purple);
+      border: none;
+      padding: 15px 20px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.15s;
+    }
+    .btn-asistir-primary.confirmado {
+      background-color: var(--header-cyan);
+      color: #0b091a;
+    }
+
+    @media (max-width: 520px) {
+      .event-meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .event-hero-banner img {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!--  HEADER  -->
+  <header class="top-header">
+    <div class="header-left">
+      <a href="index.html" style="color: var(--header-purple); display:flex; align-items:center; text-decoration:none;">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </a>
+      <a href="index.html" class="logo">LA ESQUINA</a>
+    </div>
+    <div class="header-right">
+      <a href="anadir_evento.html" class="btn-outline-pill" style="text-decoration:none;">Añade tu evento</a>
+      <a href="notificaciones.html" class="icon-btn" aria-label="Notificaciones" style="text-decoration:none;">
+        <span class="material-symbols-outlined">notifications</span>
+      </a>
+      <a href="perfil.html" class="icon-btn" aria-label="Perfil" style="text-decoration:none;">
+        <span class="material-symbols-outlined">account_circle</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="event-detail-wrapper">
+      
+      <!-- FLYER / PORTADA -->
+      <div class="event-hero-banner">
+        <img id="ev-imagen" src="img/1.jpg" alt="Flyer del evento" />
+        <span id="ev-categoria" class="event-badge-cat">TALLERES</span>
+      </div>
+
+      <!-- TÍTULO Y COMPARTIR -->
+      <div class="event-title-row">
+        <h1 id="ev-titulo" class="event-main-title">TALLER DE LOCKING CON HUASKAR</h1>
+        <button id="btn-compartir-ev" class="event-share-btn" title="Compartir evento">
+          <span class="material-symbols-outlined">share</span>
+        </button>
+      </div>
+
+      <!-- FICHA TÉCNICA  -->
+      <div class="event-meta-grid">
+        <div class="meta-box">
+          <span class="material-symbols-outlined">calendar_today</span>
+          <div>
+            <span class="meta-label">Fecha</span>
+            <span id="ev-fecha" class="meta-value">Sáb 12 Dic, 2026</span>
+          </div>
+        </div>
+
+        <div class="meta-box">
+          <span class="material-symbols-outlined">schedule</span>
+          <div>
+            <span class="meta-label">Horario</span>
+            <span id="ev-hora" class="meta-value">17:30 - 19:30</span>
+          </div>
+        </div>
+
+        <div class="meta-box">
+          <span class="material-symbols-outlined">location_on</span>
+          <div>
+            <span class="meta-label">Spot / Ubicación</span>
+            <span id="ev-lugar" class="meta-value">Plaza San Francisco</span>
+          </div>
+        </div>
+
+        <div class="meta-box">
+          <span class="material-symbols-outlined">payments</span>
+          <div>
+            <span class="meta-label">Aporte / Entrada</span>
+            <span id="ev-precio" class="meta-value price-highlight">Gratis (Aporte voluntario)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORGANIZADOR -->
+      <div class="organizer-card">
+        <div class="organizer-info">
+          <span class="material-symbols-outlined">account_circle</span>
+          <div>
+            <div class="organizer-name">
+              <span id="ev-organizador">Huaskar & Crew La Paz</span>
+              <span class="material-symbols-outlined" style="font-size:17px; color:var(--header-bg);" title="Organizador verificado">verified</span>
+            </div>
+            <span class="organizer-role">Organizador verificado · Escena Urbana La Paz</span>
+          </div>
+        </div>
+        <a href="perfil.html" class="btn-outline-pill" style="text-decoration:none; font-size:0.74rem; padding:6px 12px;">Ver perfil</a>
+      </div>
+
+      <div class="detail-block">
+        <h2>¿De qué trata este evento?</h2>
+        <p id="ev-descripcion">
+          Sesión intensiva abierta enfocada en los fundamentos del Locking: musicalidad funk, puntos (points), bloqueos (locks), ritmo y expresión escénica en círculo. Abierto tanto a principiantes que buscan dar sus primeros pasos como a bailarines con experiencia que desean pulir limpieza y groove en la calle.
+        </p>
+        <ul id="ev-detalles-lista">
+          <li><strong>Nivel:</strong> Todos los niveles (principiantes bienvenidos).</li>
+          <li><strong>Qué traer:</strong> Ropa cómoda, zapatillas con buena amortiguación y botella de agua.</li>
+          <li><strong>Dinámica:</strong> 60 min de técnica + 45 min de cypher abierto con DJ en vivo.</li>
+        </ul>
+      </div>
+
+      <!-- MAPA  -->
+      <div class="detail-block">
+        <h2>Cómo llegar al spot</h2>
+        <p id="ev-referencia" style="margin-bottom:8px;">Punto de encuentro: Atrio lateral de la Basílica de San Francisco, Centro, La Paz.</p>
+        <div class="map-frame-box">
+          <iframe
+            id="ev-mapa"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-68.1398%2C-16.4982%2C-68.1342%2C-16.4945&layer=mapnik&marker=-16.4963%2C-68.1370"
+            loading="lazy"
+            title="Mapa del evento en La Paz">
+          </iframe>
+        </div>
+      </div>
+
+      <!-- BOTÓN DE INSCRIPCIÓN / ASISTENCIA -->
+      <div class="cta-asistir-bar">
+        <button id="btn-confirmar-asistencia" class="btn-asistir-primary">
+          <span class="material-symbols-outlined">event_available</span>
+          <span id="txt-asistir">Confirmar asistencia / Guardar cupo</span>
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="logo-footer">LA ESQUINA</div>
+      <p class="footer-desc">Crea tu perfil de prosumidor y recibe alertas en tiempo real.</p>
+      <p class="footer-highlight">No te pierdas ningún jam.</p>
+      <small class="footer-copy">© 2026 LA ESQUINA — La Paz, Bolivia</small>
+    </div>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const idParam = parseInt(params.get('id')) || 1;
+
+    async function cargarEvento() {
+      let listaEventos = [];
+
+      try {
+        const respuesta = await fetch('eventos.json');
+        if (respuesta.ok) {
+          listaEventos = await respuesta.json();
+        }
+      } catch (error) {
+        console.warn('No se pudo leer eventos.json directamente:', error);
+      }
+
+      const guardados = JSON.parse(localStorage.getItem('la_esquina_eventos_v3') || '[]');
+      const todos = [...guardados, ...listaEventos];
+
+      const data = todos.find(e => e.id === idParam) || todos[0];
+      if (!data) return;
+
+      document.title = `${data.titulo} | LA ESQUINA`;
+      document.getElementById('ev-imagen').src = data.imagen || 'img/1.jpg';
+      document.getElementById('ev-categoria').textContent = (data.categoria || 'EVENTO').toUpperCase();
+      document.getElementById('ev-titulo').textContent = data.titulo;
+      document.getElementById('ev-fecha').textContent = data.fecha;
+      document.getElementById('ev-hora').textContent = data.hora || '17:00';
+      document.getElementById('ev-lugar').textContent = data.lugar;
+      document.getElementById('ev-precio').textContent = data.precio || 'Entrada Libre';
+      document.getElementById('ev-organizador').textContent = data.organizador || 'Prosumidor La Esquina';
+      document.getElementById('ev-descripcion').textContent = data.descripcion || 'Evento comunitario registrado en la plataforma LA ESQUINA para fortalecer la escena Hip-Hop de La Paz.';
+      document.getElementById('ev-referencia').textContent = data.referencia || `Ubicación confirmada en ${data.lugar}, La Paz.`;
+      document.getElementById('ev-mapa').src = data.mapa || 'https://www.openstreetmap.org/export/embed.html?bbox=-68.1398%2C-16.4982%2C-68.1342%2C-16.4945&layer=mapnik&marker=-16.4963%2C-68.1370';
+
+      const listaEl = document.getElementById('ev-detalles-lista');
+      if (data.detalles && Array.isArray(data.detalles)) {
+        listaEl.innerHTML = data.detalles.map(item => `<li>${item}</li>`).join('');
+      } else {
+        listaEl.innerHTML = `
+          <li><strong>Categoría:</strong> ${data.categoria || 'Comunidad'}</li>
+          <li><strong>Modalidad:</strong> Abierto a la escena urbana de La Paz.</li>
+        `;
+      }
+
+        // evento pasado
+      if (data.estadoTiempo === 'pasado') {
+        const btn = document.getElementById('btn-confirmar-asistencia');
+        btn.disabled = true;
+        btn.style.opacity = '0.55';
+        btn.style.cursor = 'not-allowed';
+        document.getElementById('txt-asistir').textContent = 'Este evento ya finalizó';
+      }
+    }
+
+    // Botón confirmar asistencia
+    const btnAsistir = document.getElementById('btn-confirmar-asistencia');
+    const txtAsistir = document.getElementById('txt-asistir');
+    btnAsistir.addEventListener('click', () => {
+      if (btnAsistir.disabled) return;
+      btnAsistir.classList.toggle('confirmado');
+      if (btnAsistir.classList.contains('confirmado')) {
+        txtAsistir.textContent = '¡Asistencia confirmada! Nos vemos en el spot';
+      } else {
+        txtAsistir.textContent = 'Confirmar asistencia / Guardar cupo';
+      }
+    });
+
+    // Botón compartir
+    document.getElementById('btn-compartir-ev').addEventListener('click', () => {
+      navigator.clipboard?.writeText(window.location.href);
+      alert('Enlace del evento copiado para compartir.');
+    });
+
+    cargarEvento();
+  </script>
+</body>
+</html>
